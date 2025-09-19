@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Puké Ball</title>
+<link rel="stylesheet" href="pukeball.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="scene">
+      <div id="ball" class="shell ball" role="button" aria-pressed="false" tabindex="0"
+           onclick="this.dataset.open = (this.dataset.open!=='true'); document.getElementById('toggle').checked = (this.dataset.open==='true'); this.setAttribute('aria-pressed', this.dataset.open)"
+           onkeydown="if(event.key==='Enter' || event.key===' '){ this.click(); event.preventDefault(); }"
+           data-open="false">
+        <div class="top"></div>
+        <div class="band"></div>
+        <div class="bottom"></div>
+        <div class="btn" aria-hidden="true"></div>
+        <div class="glow"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const t = document.getElementById('toggle');
+      const b = document.getElementById('ball');
+      t.addEventListener('change', () => {
+        b.dataset.open = t.checked ? 'true' : 'false';
+        b.setAttribute('aria-pressed', t.checked ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>
